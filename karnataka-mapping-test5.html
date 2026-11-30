@@ -480,8 +480,8 @@ function pairQ(o){
   const qk = o.introK + "\n" + o.items.map((it,i)=>(i+1)+". "+it[1]).join("\n") + "\nಮೇಲಿನ ಜೋಡಿಗಳಲ್ಲಿ ಎಷ್ಟು ಜೋಡಿಗಳು ಸರಿಯಾಗಿ ಹೊಂದಿಕೆಯಾಗಿವೆ?";
   const e  = o.items.map((it,i)=>"Pair "+(i+1)+" is "+(it[2]?"correct":"incorrect")+": "+it[3]).join(" ") + " So " + good.length + " pair(s) are correct.";
   const ek = o.items.map((it,i)=>"ಜೋಡಿ "+(i+1)+" "+(it[2]?"ಸರಿ":"ತಪ್ಪು")+": "+it[4]).join(" ") + " ಆದ್ದರಿಂದ " + good.length + " ಜೋಡಿಗಳು ಸರಿ.";
-  const wr = "Wrong - exactly " + good.length + " pair(s) are correct (pair " + join(good) + "). Incorrect: " + bad.map(x=>"pair "+x+" ("+o.items[x-1][3]+")").join("; ") + ".";
-  const wk = "ತಪ್ಪು – ಸರಿಯಾದ ಜೋಡಿಗಳು ಕೇವಲ " + good.length + " (ಜೋಡಿ " + join(good) + "). ತಪ್ಪಾದವು: " + bad.map(x=>"ಜೋಡಿ "+x+" ("+o.items[x-1][4]+")").join("; ") + ".";
+  const wr = "Wrong - exactly " + good.length + " pair(s) are correct (pair " + join(good) + ")." + (bad.length ? " Incorrect: " + bad.map(x=>"pair "+x+" ("+o.items[x-1][3]+")").join("; ") + "." : "");
+  const wk = "ತಪ್ಪು – ಸರಿಯಾದ ಜೋಡಿಗಳು ಕೇವಲ " + good.length + " (ಜೋಡಿ " + join(good) + ")." + (bad.length ? " ತಪ್ಪಾದವು: " + bad.map(x=>"ಜೋಡಿ "+x+" ("+o.items[x-1][4]+")").join("; ") + "." : "");
   const ne = ord.map((c,i)=> i===ans ? "" : wr), nk = ord.map((c,i)=> i===ans ? "" : wk);
   return {sec:o.sec,kind:o.kind||"Pairs",hl:o.hl,marks:o.marks,q,qk,o:ord.map(i=>CNT_EN[i]),ok:ord.map(i=>CNT_KN[i]),a:ans,e,ek,ne,nk};
 }
